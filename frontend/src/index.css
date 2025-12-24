@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar styling */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.gray.400') transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.gray.400');
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.gray.500');
+  }
+  
+  /* Dark mode scrollbar */
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.gray.600');
+  }
+  
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.gray.500');
+  }
+}
+
+/* Base styles */
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900 dark:bg-dark-bg dark:text-gray-100;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+  
+  /* Focus visible for accessibility */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-500;
+  }
+}
+
+/* Component layer */
+@layer components {
+  /* Chat bubble base */
+  .bubble-sent {
+    @apply bg-primary-500 text-white rounded-bubble rounded-br-sm;
+  }
+  
+  .bubble-received {
+    @apply bg-bubble-received dark:bg-dark-surface2 text-gray-900 dark:text-gray-100 rounded-bubble rounded-bl-sm;
+  }
+  
+  /* Message animations */
+  .message-enter {
+    @apply animate-message-in;
+  }
+  
+  /* Button variants */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 
+           font-medium rounded-lg transition-all duration-150
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-500 text-white 
+           hover:bg-primary-600 active:bg-primary-700
+           focus-visible:ring-primary-500;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gray-200 dark:bg-dark-surface2 text-gray-900 dark:text-gray-100
+           hover:bg-gray-300 dark:hover:bg-dark-surface3
+           focus-visible:ring-gray-400;
+  }
+  
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-700 dark:text-gray-300
+           hover:bg-gray-100 dark:hover:bg-dark-surface2
+           focus-visible:ring-gray-400;
+  }
+  
+  .btn-icon {
+    @apply p-2 rounded-full transition-colors
+           hover:bg-gray-100 dark:hover:bg-dark-surface2
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+  }
+  
+  /* Input field */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl
+           bg-white dark:bg-dark-surface1
+           border border-gray-200 dark:border-dark-surface3
+           text-gray-900 dark:text-gray-100
+           placeholder:text-gray-400 dark:placeholder:text-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-shadow duration-150;
+  }
+  
+  /* Card */
+  .card {
+    @apply bg-white dark:bg-dark-surface1 rounded-xl shadow-elevation-1;
+  }
+  
+  /* Avatar */
+  .avatar {
+    @apply relative inline-flex items-center justify-center
+           rounded-full bg-primary-100 dark:bg-primary-900
+           text-primary-700 dark:text-primary-300 font-medium;
+  }
+  
+  .avatar-sm { @apply w-8 h-8 text-sm; }
+  .avatar-md { @apply w-10 h-10 text-base; }
+  .avatar-lg { @apply w-12 h-12 text-lg; }
+  
+  /* Online status dot */
+  .status-dot {
+    @apply absolute bottom-0 right-0 w-3 h-3 
+           rounded-full border-2 border-white dark:border-dark-surface1;
+  }
+  
+  .status-online { @apply bg-success-500; }
+  .status-offline { @apply bg-gray-400; }
+  
+  /* Toast notification */
+  .toast {
+    @apply flex items-start gap-3 px-4 py-3 rounded-lg shadow-elevation-2
+           bg-white dark:bg-dark-surface2
+           border-l-4 animate-fade-in;
+  }
+  
+  .toast-success { @apply border-success-500; }
+  .toast-error { @apply border-red-500; }
+  .toast-info { @apply border-primary-500; }
+  
+  /* Typing indicator dots */
+  .typing-dot {
+    @apply w-2 h-2 rounded-full bg-gray-400 dark:bg-gray-500;
+  }
+  
+  .typing-dot:nth-child(1) { animation-delay: 0ms; }
+  .typing-dot:nth-child(2) { animation-delay: 150ms; }
+  .typing-dot:nth-child(3) { animation-delay: 300ms; }
+}
+
+/* Animations */
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Utility for hiding scrollbar but keeping functionality */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
